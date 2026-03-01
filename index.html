@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindrille — A Stream of Kindness</title>
+    <meta name="description" content="Kindrille is an appreciation and kindness messaging app. Send heartfelt messages, tokens, and surprises to family, friends, and partners. Let kindness flow.">
+    <meta name="keywords" content="kindness app, appreciation, gratitude, messaging, family, friends, tokens, streaks">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Kindrille — A Stream of Kindness">
+    <meta property="og:description" content="Share appreciation with the people you love. Send heartfelt messages, tokens, and surprises.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kindrille.com">
+    <meta property="og:image" content="https://kindrille.com/img/app-icon.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kindrille — A Stream of Kindness">
+    <meta name="twitter:description" content="Share appreciation with the people you love.">
+
+    <!-- Apple Smart App Banner (update app-id when live) -->
+    <!-- <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID"> -->
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/kindrille-stamp.svg">
+    <link rel="apple-touch-icon" href="img/app-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --coral: #EF9170;
+            --peach: #FFB5A0;
+            --purple: #B8A9FF;
+            --blue: #85D4FF;
+            --cream: #FFF5F2;
+            --dark: #333333;
+            --white: #FFFFFF;
+            --coral-light: #f6b9a3;
+            --purple-light: #d4cbff;
+            --blue-light: #b8e4ff;
+        }
+
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--dark);
+            background: var(--cream);
+            line-height: 1.6;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img, svg { display: block; max-width: 100%; }
+
+        /* ===== LUCIDE BASE ===== */
+        .lucide {
+            width: 24px; height: 24px;
+            stroke: currentColor; stroke-width: 2;
+            stroke-linecap: round; stroke-linejoin: round;
+            fill: none;
+        }
+
+        /* ===== UTILITY ===== */
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 80px 0; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--coral); margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 800; line-height: 1.15;
+            margin-bottom: 16px; color: var(--dark);
+        }
+
+        .section-subtitle {
+            font-size: 18px; color: #666;
+            max-width: 560px; line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 32px; border-radius: 50px;
+            font-size: 16px; font-weight: 600;
+            cursor: pointer; border: none;
+            transition: all 0.3s ease; text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--coral); color: var(--white);
+            box-shadow: 0 4px 20px rgba(239, 145, 112, 0.35);
+        }
+        .btn-primary:hover {
+            background: #e07c58; transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(239, 145, 112, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--white); color: var(--coral);
+            border: 2px solid var(--coral);
+        }
+        .btn-secondary:hover { background: var(--cream); transform: translateY(-2px); }
+
+        .btn .lucide { width: 20px; height: 20px; }
+
+        /* ===== NAV ===== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255, 245, 242, 0.85);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(239, 145, 112, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+        .nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+        .nav-inner {
+            display: flex; align-items: center;
+            justify-content: space-between; height: 68px;
+        }
+
+        .nav-logo { display: flex; align-items: center; gap: 10px; }
+        .nav-logo svg.brand-mark { height: 34px; width: auto; }
+        .nav-logo span { font-weight: 700; font-size: 20px; color: var(--dark); }
+
+        .nav-links {
+            display: flex; align-items: center;
+            gap: 32px; list-style: none;
+        }
+        .nav-links a { font-size: 15px; font-weight: 500; color: #555; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--coral); }
+
+        .nav-cta { padding: 10px 24px; font-size: 14px; }
+        .nav-cta .lucide { width: 16px; height: 16px; }
+
+        .nav-mobile-toggle {
+            display: none; background: none; border: none;
+            cursor: pointer; padding: 8px; color: var(--dark);
+        }
+        .nav-mobile-toggle .lucide { width: 24px; height: 24px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding-top: 140px; padding-bottom: 60px;
+            background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+            position: relative; overflow: hidden;
+        }
+
+        .hero::before {
+            content: ''; position: absolute;
+            top: -200px; right: -200px;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(184,169,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            display: flex; align-items: center; gap: 48px;
+            position: relative; z-index: 1;
+        }
+
+        .hero-content { flex: 1; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid rgba(239,145,112,0.2);
+            padding: 8px 16px; border-radius: 50px;
+            font-size: 14px; font-weight: 500; color: var(--coral);
+            margin-bottom: 24px;
+        }
+        .hero-badge .lucide { width: 16px; height: 16px; color: var(--coral); }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            font-weight: 800; line-height: 1.08;
+            margin-bottom: 20px; letter-spacing: -0.5px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--coral), var(--peach));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 19px; color: #666;
+            max-width: 480px; line-height: 1.7; margin-bottom: 36px;
+        }
+
+        .hero-buttons { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+        .hero-visual {
+            flex: 0 0 420px; position: relative;
+            display: flex; justify-content: center;
+        }
+
+        .hero-card {
+            width: 320px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 24px 64px rgba(239,145,112,0.15), 0 8px 24px rgba(0,0,0,0.04);
+        }
+        .hero-card img { width: 100%; height: auto; display: block; }
+
+        /* Floating Lucide decorations */
+        .float-icon {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        .float-icon:nth-child(1) { top: 20px; right: -10px; animation-delay: 0s; }
+        .float-icon:nth-child(2) { bottom: 60px; left: 10px; animation-delay: 2s; }
+        .float-icon:nth-child(3) { top: 160px; right: -30px; animation-delay: 4s; }
+        .float-icon:nth-child(1) svg path { fill: var(--coral); }
+        .float-icon:nth-child(2) svg path { fill: var(--purple); }
+        .float-icon:nth-child(3) svg path { fill: var(--blue); }
+        .float-icon svg { width: 28px; height: 28px; }
+        .float-icon:nth-child(3) svg { width: 22px; height: 22px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* ===== FEATURES ===== */
+        .features { background: var(--white); }
+
+        .features-header { text-align: center; margin-bottom: 64px; }
+        .features-header .section-subtitle { margin: 0 auto; }
+
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--cream);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .feature-card:hover {
+            border-color: rgba(239,145,112,0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(239,145,112,0.12);
+        }
+
+        .feature-card-img {
+            width: 100%;
+            aspect-ratio: 1 / 0.9;
+            overflow: hidden;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .feature-card-img img {
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* ===== ETYMOLOGY ===== */
+        .etymology {
+            background: var(--cream);
+            padding: 64px 0;
+            text-align: center;
+        }
+
+        .etymology-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .etymology-words {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .etymology-word {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .etymology-word .word {
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .etymology-word .word.coral {
+            background: linear-gradient(135deg, var(--coral), var(--peach));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .etymology-word .word.blue {
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .etymology-word .meaning {
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .etymology-plus {
+            font-size: 28px;
+            font-weight: 300;
+            color: #ccc;
+            margin-top: -16px;
+        }
+
+        .etymology-equals {
+            font-size: 28px;
+            font-weight: 300;
+            color: #ccc;
+            margin-top: -16px;
+        }
+
+        .etymology-result .word {
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .etymology p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.7;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .etymology-line {
+            width: 48px; height: 3px;
+            background: linear-gradient(90deg, var(--coral), var(--purple));
+            border-radius: 3px;
+            margin: 0 auto 20px;
+        }
+
+        .feature-card-body { padding: 28px; }
+
+        .feature-card-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+        }
+        .feature-card-icon .lucide { width: 22px; height: 22px; }
+        .feature-card-icon.coral { background: linear-gradient(135deg, rgba(239,145,112,0.15), rgba(255,181,160,0.15)); color: var(--coral); }
+        .feature-card-icon.purple { background: linear-gradient(135deg, rgba(184,169,255,0.15), rgba(212,203,255,0.15)); color: var(--purple); }
+        .feature-card-icon.blue { background: linear-gradient(135deg, rgba(133,212,255,0.15), rgba(170,228,255,0.15)); color: #4BBDE8; }
+
+        .feature-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .feature-card p { font-size: 15px; color: #666; line-height: 1.6; }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works { background: var(--cream); }
+
+        .how-header { text-align: center; margin-bottom: 60px; }
+        .how-header .section-subtitle { margin: 0 auto; }
+
+        .steps {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 32px; position: relative;
+        }
+        .steps::before {
+            content: ''; position: absolute;
+            top: 52px; left: 16.5%; right: 16.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--peach), var(--purple), var(--blue));
+            border-radius: 2px;
+        }
+
+        .step { text-align: center; position: relative; }
+
+        .step-number {
+            width: 56px; height: 56px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; font-weight: 800;
+            margin: 0 auto 24px; position: relative; z-index: 1;
+        }
+        .step:nth-child(1) .step-number { background: linear-gradient(135deg, var(--coral), var(--peach)); color: white; }
+        .step:nth-child(2) .step-number { background: linear-gradient(135deg, var(--purple), var(--purple-light)); color: white; }
+        .step:nth-child(3) .step-number { background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: white; }
+
+        .step-icon {
+            display: flex; justify-content: center; margin-bottom: 16px;
+        }
+        .step-icon .lucide { width: 40px; height: 40px; stroke-width: 1.5; }
+        .step:nth-child(1) .step-icon { color: var(--coral); }
+        .step:nth-child(2) .step-icon { color: var(--purple); }
+        .step:nth-child(3) .step-icon { color: var(--blue); }
+
+        .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .step p { font-size: 15px; color: #666; line-height: 1.6; max-width: 280px; margin: 0 auto; }
+
+        /* ===== PRICING ===== */
+        .pricing { background: var(--white); }
+
+        .pricing-header { text-align: center; margin-bottom: 60px; }
+        .pricing-header .section-subtitle { margin: 0 auto; }
+
+        .pricing-cards {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 24px; max-width: 760px; margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--cream); border-radius: 24px;
+            padding: 40px 32px; text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease; position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(239,145,112,0.12);
+        }
+        .pricing-card.popular {
+            border-color: var(--coral); background: var(--white);
+        }
+
+        .pricing-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--coral), var(--peach));
+            color: white; font-size: 12px; font-weight: 700;
+            padding: 6px 20px; border-radius: 50px;
+            letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap;
+        }
+
+        .pricing-plan {
+            font-size: 15px; font-weight: 600; color: #888;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+        }
+
+        .pricing-amount {
+            font-size: 48px; font-weight: 800;
+            color: var(--dark); line-height: 1; margin-bottom: 4px;
+        }
+        .pricing-amount span { font-size: 18px; font-weight: 500; color: #888; }
+
+        .pricing-period { font-size: 14px; color: #999; margin-bottom: 28px; }
+
+        .pricing-features { list-style: none; text-align: left; margin-bottom: 32px; }
+        .pricing-features li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 15px; color: #555; padding: 8px 0;
+        }
+        .pricing-features li .lucide {
+            flex-shrink: 0; width: 20px; height: 20px;
+            color: var(--coral); margin-top: 1px;
+        }
+
+        .pricing-card .btn { width: 100%; justify-content: center; }
+
+        .pricing-trial { text-align: center; margin-top: 32px; font-size: 15px; color: #888; }
+        .pricing-trial strong { color: var(--coral); }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--coral), var(--peach), var(--purple-light));
+            padding: 80px 0; text-align: center; color: white;
+        }
+        .cta-banner h2 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 800; margin-bottom: 16px;
+        }
+        .cta-banner p {
+            font-size: 18px; opacity: 0.9;
+            max-width: 480px; margin: 0 auto 32px; line-height: 1.7;
+        }
+        .cta-banner .btn-primary {
+            background: white; color: var(--coral);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .cta-banner .btn-primary:hover {
+            background: var(--cream); transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(0,0,0,0.18);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark); color: rgba(255,255,255,0.7);
+            padding: 60px 0 32px;
+        }
+
+        .footer-inner {
+            display: grid; grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px; margin-bottom: 48px;
+        }
+
+        .footer-brand { max-width: 320px; }
+
+        .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .footer-logo svg.brand-mark { height: 32px; width: auto; }
+        .footer-logo span { font-size: 20px; font-weight: 700; color: white; }
+        .footer-brand p { font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s; color: rgba(255,255,255,0.7);
+        }
+        .footer-social a:hover {
+            background: var(--coral); color: white; transform: translateY(-2px);
+        }
+        .footer-social a .lucide { width: 18px; height: 18px; }
+
+        .footer-col h4 {
+            color: white; font-size: 14px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { font-size: 15px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--coral); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-inner { flex-direction: column; text-align: center; }
+            .hero-content { display: flex; flex-direction: column; align-items: center; }
+            .hero p { max-width: 100%; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { flex: none; width: 100%; max-width: 300px; }
+            .hero-card { width: 100%; }
+
+            .features-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+
+            .steps { grid-template-columns: 1fr; gap: 40px; }
+            .steps::before { display: none; }
+
+            .pricing-cards { grid-template-columns: 1fr; max-width: 400px; }
+
+            .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; position: absolute;
+                top: 68px; left: 0; right: 0;
+                background: rgba(255, 245, 242, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column; padding: 24px; gap: 20px;
+                border-bottom: 1px solid rgba(239,145,112,0.1);
+                box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            }
+            .nav-links.open { display: flex; }
+            .nav-mobile-toggle { display: flex; }
+            .section { padding: 60px 0; }
+            .hero { padding-top: 110px; padding-bottom: 50px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">
+                <svg class="brand-mark" viewBox="0 0 68.56 79.87" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#EF9170" d="M34,79.86a4,4,0,0,1-3.6-4.12V4.11A4,4,0,0,1,34,0a3.9,3.9,0,0,1,4.1,4V75.9A3.9,3.9,0,0,1,34,79.86Z"/>
+                    <path fill="#EF9170" d="M64.86,74.68a3.82,3.82,0,0,1-2.77-1L8.6,23.91a3.85,3.85,0,0,1,5.26-5.61L67.35,68a3.85,3.85,0,0,1,.17,5.43A3.81,3.81,0,0,1,64.86,74.68Z"/>
+                    <path fill="#EF9170" d="M4.85,69.85A3.85,3.85,0,0,1,2.43,63L61.29,15.57a3.84,3.84,0,0,1,4.84,6L7.27,69A3.82,3.82,0,0,1,4.85,69.85Z"/>
+                    <path fill="#EF9170" d="M32.42,46.12H3.17C1.42,46.12,0,44.4,0,42.28s1.42-3.84,3.17-3.84H32.42c1.75,0,3.17,1.72,3.17,3.84S34.17,46.12,32.42,46.12Z"/>
+                </svg>
+                <span>Kindrille</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li>
+                    <a href="#" class="btn btn-primary nav-cta">
+                        <!-- Lucide: Download -->
+                        <svg class="lucide" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+
+            <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <!-- Lucide: Menu -->
+                <svg class="lucide" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <!-- Lucide: Smartphone -->
+                    <svg class="lucide" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                    Now on iOS
+                </div>
+                <h1>Let <span class="highlight">Kindness</span> Flow</h1>
+                <p>Share appreciation with the people you love. Send heartfelt messages, tokens, and little surprises that brighten someone's day.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">
+                        <!-- Apple logo -->
+                        <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M16.52 12.88c-.03-2.96 2.42-4.38 2.53-4.45-1.38-2.01-3.52-2.29-4.29-2.32-1.82-.19-3.57 1.08-4.49 1.08-.94 0-2.38-1.06-3.91-1.03-2.01.03-3.87 1.17-4.9 2.98-2.1 3.63-.54 9 1.5 11.95 1 1.45 2.19 3.07 3.75 3.01 1.51-.06 2.08-.97 3.9-.97 1.81 0 2.33.97 3.92.94 1.63-.03 2.65-1.47 3.63-2.93 1.15-1.68 1.62-3.31 1.65-3.39-.04-.02-3.16-1.21-3.19-4.81v-.06zM13.52 4.34c.83-1.01 1.39-2.4 1.24-3.8-1.2.05-2.65.8-3.51 1.8-.77.89-1.44 2.32-1.26 3.69 1.33.1 2.7-.68 3.53-1.69z" fill="white"/></svg>
+                        Download on the App Store
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <!-- Lucide: ChevronDown -->
+                        <svg class="lucide" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <!-- Floating K stamp icons -->
+                <div class="float-icon">
+                    <svg viewBox="0 0 68.56 79.87" xmlns="http://www.w3.org/2000/svg"><path d="M34,79.86a4,4,0,0,1-3.6-4.12V4.11A4,4,0,0,1,34,0a3.9,3.9,0,0,1,4.1,4V75.9A3.9,3.9,0,0,1,34,79.86Z"/><path d="M64.86,74.68a3.82,3.82,0,0,1-2.77-1L8.6,23.91a3.85,3.85,0,0,1,5.26-5.61L67.35,68a3.85,3.85,0,0,1,.17,5.43A3.81,3.81,0,0,1,64.86,74.68Z"/><path d="M4.85,69.85A3.85,3.85,0,0,1,2.43,63L61.29,15.57a3.84,3.84,0,0,1,4.84,6L7.27,69A3.82,3.82,0,0,1,4.85,69.85Z"/><path d="M32.42,46.12H3.17C1.42,46.12,0,44.4,0,42.28s1.42-3.84,3.17-3.84H32.42c1.75,0,3.17,1.72,3.17,3.84S34.17,46.12,32.42,46.12Z"/></svg>
+                </div>
+                <div class="float-icon">
+                    <svg viewBox="0 0 68.56 79.87" xmlns="http://www.w3.org/2000/svg"><path d="M34,79.86a4,4,0,0,1-3.6-4.12V4.11A4,4,0,0,1,34,0a3.9,3.9,0,0,1,4.1,4V75.9A3.9,3.9,0,0,1,34,79.86Z"/><path d="M64.86,74.68a3.82,3.82,0,0,1-2.77-1L8.6,23.91a3.85,3.85,0,0,1,5.26-5.61L67.35,68a3.85,3.85,0,0,1,.17,5.43A3.81,3.81,0,0,1,64.86,74.68Z"/><path d="M4.85,69.85A3.85,3.85,0,0,1,2.43,63L61.29,15.57a3.84,3.84,0,0,1,4.84,6L7.27,69A3.82,3.82,0,0,1,4.85,69.85Z"/><path d="M32.42,46.12H3.17C1.42,46.12,0,44.4,0,42.28s1.42-3.84,3.17-3.84H32.42c1.75,0,3.17,1.72,3.17,3.84S34.17,46.12,32.42,46.12Z"/></svg>
+                </div>
+                <div class="float-icon">
+                    <svg viewBox="0 0 68.56 79.87" xmlns="http://www.w3.org/2000/svg"><path d="M34,79.86a4,4,0,0,1-3.6-4.12V4.11A4,4,0,0,1,34,0a3.9,3.9,0,0,1,4.1,4V75.9A3.9,3.9,0,0,1,34,79.86Z"/><path d="M64.86,74.68a3.82,3.82,0,0,1-2.77-1L8.6,23.91a3.85,3.85,0,0,1,5.26-5.61L67.35,68a3.85,3.85,0,0,1,.17,5.43A3.81,3.81,0,0,1,64.86,74.68Z"/><path d="M4.85,69.85A3.85,3.85,0,0,1,2.43,63L61.29,15.57a3.84,3.84,0,0,1,4.84,6L7.27,69A3.82,3.82,0,0,1,4.85,69.85Z"/><path d="M32.42,46.12H3.17C1.42,46.12,0,44.4,0,42.28s1.42-3.84,3.17-3.84H32.42c1.75,0,3.17,1.72,3.17,3.84S34.17,46.12,32.42,46.12Z"/></svg>
+                </div>
+
+                <!-- Onboarding card 1 — Welcome -->
+                <div class="hero-card">
+                    <img src="img/home1-cropped.png" alt="Kindrille — Stream of Kindness. Share appreciation and build meaningful connections with the people who matter most." loading="eager">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="features-header fade-up">
+                <div class="section-label">Features</div>
+                <h2 class="section-title">Everything you need to spread joy</h2>
+                <p class="section-subtitle">Kindrille gives you thoughtful ways to show the people in your life that they matter.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card: Express Gratitude -->
+                <div class="feature-card fade-up">
+                    <div class="feature-card-img">
+                        <img src="img/home2-graphic.png" alt="Heart card illustration representing appreciation messages">
+                    </div>
+                    <div class="feature-card-body">
+                        <h3>Appreciation Messages</h3>
+                        <p>Choose from curated prompts or write something from the heart. Add voice notes, themed tokens, and little surprises that turn everyday moments into keepsakes.</p>
+                    </div>
+                </div>
+
+                <!-- Card: Strengthen Relationships -->
+                <div class="feature-card fade-up">
+                    <div class="feature-card-img">
+                        <img src="img/home3-graphic.png" alt="People and hearts illustration representing connections">
+                    </div>
+                    <div class="feature-card-body">
+                        <h3>Streaks & Connections</h3>
+                        <p>Build your circle of family, friends, and loved ones. Keep kindness streaks alive, play connection games, and make appreciation a daily habit that strengthens every relationship.</p>
+                    </div>
+                </div>
+
+                <!-- Card: Achievements -->
+                <div class="feature-card fade-up">
+                    <div class="feature-card-img">
+                        <img src="img/home4-graphic.png" alt="Trophy illustration representing achievements and rewards">
+                    </div>
+                    <div class="feature-card-body">
+                        <h3>Achievements & Badges</h3>
+                        <p>Collect badges, unlock milestones, and watch your kindness journey grow. The more appreciation you share, the more rewards you earn along the way.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ETYMOLOGY ========== -->
+    <section class="etymology">
+        <div class="container">
+            <div class="etymology-inner fade-up">
+                <div class="etymology-words">
+                    <div class="etymology-word">
+                        <span class="word coral">Kind</span>
+                        <span class="meaning">Kindness</span>
+                    </div>
+                    <span class="etymology-plus">+</span>
+                    <div class="etymology-word">
+                        <span class="word blue">Rill</span>
+                        <span class="meaning">A small stream</span>
+                    </div>
+                    <span class="etymology-equals">=</span>
+                    <div class="etymology-word etymology-result">
+                        <span class="word">Kindrille</span>
+                        <span class="meaning">A stream of kindness</span>
+                    </div>
+                </div>
+                <div class="etymology-line"></div>
+                <p>A rill is a gentle, flowing stream. Kindrille is built on the idea that small, consistent acts of appreciation create a steady current of kindness — one message at a time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-it-works section" id="how-it-works">
+        <div class="container">
+            <div class="how-header fade-up">
+                <div class="section-label">How It Works</div>
+                <h2 class="section-title">Three steps to brighten a day</h2>
+                <p class="section-subtitle">Sending a Kindrille takes less than a minute — but the feeling lasts much longer.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step fade-up">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <!-- Lucide: UserPlus -->
+                        <svg class="lucide" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                    </div>
+                    <h3>Add Your People</h3>
+                    <p>Invite family, friends, or your partner. Build your inner circle of people you care about most.</p>
+                </div>
+
+                <div class="step fade-up">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <!-- Lucide: PenLine -->
+                        <svg class="lucide" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+                    </div>
+                    <h3>Choose a Message</h3>
+                    <p>Pick from curated appreciation prompts or craft something personal. Add a token or surprise for extra warmth.</p>
+                </div>
+
+                <div class="step fade-up">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <!-- Lucide: Send -->
+                        <svg class="lucide" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+                    </div>
+                    <h3>Send a Kindrille</h3>
+                    <p>Hit send and watch the magic happen. Your appreciation lands with a beautiful notification they'll love.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section class="pricing section" id="pricing">
+        <div class="container">
+            <div class="pricing-header fade-up">
+                <div class="section-label">Pricing</div>
+                <h2 class="section-title">Start spreading kindness today</h2>
+                <p class="section-subtitle">Try Kindrille free for 7 days. Then choose the plan that works for you.</p>
+            </div>
+
+            <div class="pricing-cards">
+                <div class="pricing-card fade-up">
+                    <div class="pricing-plan">Monthly</div>
+                    <div class="pricing-amount">$3.99<span>/mo</span></div>
+                    <div class="pricing-period">Billed monthly</div>
+                    <ul class="pricing-features">
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Unlimited appreciation messages</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> All tokens & surprises</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Achievements & streaks</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Connection games</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> 7-day free trial</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Start Free Trial</a>
+                </div>
+
+                <div class="pricing-card popular fade-up">
+                    <div class="pricing-badge">Best Value</div>
+                    <div class="pricing-plan">Yearly</div>
+                    <div class="pricing-amount">$29.99<span>/yr</span></div>
+                    <div class="pricing-period">Save 37% — just $2.50/mo</div>
+                    <ul class="pricing-features">
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Everything in Monthly</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> 2 months free</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Priority new features</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Exclusive yearly badges</li>
+                        <li><svg class="lucide" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> 7-day free trial</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Start Free Trial</a>
+                </div>
+            </div>
+
+            <p class="pricing-trial fade-up"><strong>7-day free trial</strong> on all plans. Cancel anytime — no questions asked.</p>
+        </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <section class="cta-banner">
+        <div class="container fade-up">
+            <h2>Ready to spread some kindness?</h2>
+            <p>Download Kindrille and start making someone's day — one appreciation at a time.</p>
+            <a href="#" class="btn btn-primary">
+                <svg width="18" height="22" viewBox="0 0 20 24" fill="none"><path d="M16.52 12.88c-.03-2.96 2.42-4.38 2.53-4.45-1.38-2.01-3.52-2.29-4.29-2.32-1.82-.19-3.57 1.08-4.49 1.08-.94 0-2.38-1.06-3.91-1.03-2.01.03-3.87 1.17-4.9 2.98-2.1 3.63-.54 9 1.5 11.95 1 1.45 2.19 3.07 3.75 3.01 1.51-.06 2.08-.97 3.9-.97 1.81 0 2.33.97 3.92.94 1.63-.03 2.65-1.47 3.63-2.93 1.15-1.68 1.62-3.31 1.65-3.39-.04-.02-3.16-1.21-3.19-4.81v-.06zM13.52 4.34c.83-1.01 1.39-2.4 1.24-3.8-1.2.05-2.65.8-3.51 1.8-.77.89-1.44 2.32-1.26 3.69 1.33.1 2.7-.68 3.53-1.69z" fill="currentColor"/></svg>
+                Download on the App Store
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg class="brand-mark" viewBox="0 0 68.56 79.87" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="#EF9170" d="M34,79.86a4,4,0,0,1-3.6-4.12V4.11A4,4,0,0,1,34,0a3.9,3.9,0,0,1,4.1,4V75.9A3.9,3.9,0,0,1,34,79.86Z"/>
+                            <path fill="#EF9170" d="M64.86,74.68a3.82,3.82,0,0,1-2.77-1L8.6,23.91a3.85,3.85,0,0,1,5.26-5.61L67.35,68a3.85,3.85,0,0,1,.17,5.43A3.81,3.81,0,0,1,64.86,74.68Z"/>
+                            <path fill="#EF9170" d="M4.85,69.85A3.85,3.85,0,0,1,2.43,63L61.29,15.57a3.84,3.84,0,0,1,4.84,6L7.27,69A3.82,3.82,0,0,1,4.85,69.85Z"/>
+                            <path fill="#EF9170" d="M32.42,46.12H3.17C1.42,46.12,0,44.4,0,42.28s1.42-3.84,3.17-3.84H32.42c1.75,0,3.17,1.72,3.17,3.84S34.17,46.12,32.42,46.12Z"/>
+                        </svg>
+                        <span>Kindrille</span>
+                    </div>
+                    <p>A stream of kindness. Share gratitude with the people who matter most to you.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">
+                            <!-- Lucide: Instagram -->
+                            <svg class="lucide" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" aria-label="TikTok">
+                            <!-- TikTok icon (custom SVG, Lucide-style) -->
+                            <svg class="lucide" viewBox="0 0 24 24" fill="none"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <a href="#" aria-label="X">
+                            <!-- X (Twitter) icon (custom SVG, Lucide-style) -->
+                            <svg class="lucide" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Substack">
+                            <!-- Substack icon (custom SVG, Lucide-style) -->
+                            <svg class="lucide" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24l9.54-5.525L20.539 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <!-- Lucide: Facebook -->
+                            <svg class="lucide" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="mailto:support@kindrille.com" aria-label="Email">
+                            <!-- Lucide: Mail -->
+                            <svg class="lucide" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#">Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://api.kindrille.com/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="mailto:support@kindrille.com">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Kindrille. All rights reserved.</span>
+                <span>For a kinder world</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        const toggle = document.getElementById('mobileToggle');
+        const links = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => links.classList.toggle('open'));
+        links.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => links.classList.remove('open'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
